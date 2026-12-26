@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1b3d">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Learning 2027: results</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Signed out: only this form is ever shown. -->
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="login-card" novalidate>
+      <div class="brand"><i aria-hidden="true"></i>GBG LEARNING 2027</div>
+      <h1>Results dashboard</h1>
+      <p class="muted">Sign in with the admin account. There is no sign-up.</p>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <p id="login-msg" class="msg" role="alert" hidden></p>
+      <button class="btn primary" type="submit" id="login-btn">Sign in</button>
+    </form>
+  </main>
+
+  <!-- Signed in as the admin. Every number and every sentence below is filled in by the server. -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="brand"><i aria-hidden="true"></i>GBG LEARNING 2027</div>
+      <nav class="tabs" aria-label="Pages">
+        <button type="button" class="tab" data-tab="dash" aria-current="page">Dashboard</button>
+        <button type="button" class="tab" data-tab="qr">QR code</button>
+      </nav>
+      <div class="right">
+        <span class="live" id="live"><i aria-hidden="true"></i><span id="live-text">Connecting</span></span>
+        <button type="button" class="btn small ghost-dark" id="logout">Sign out</button>
+      </div>
+    </header>
+
+    <main id="page-dash" class="page">
+      <section aria-label="Tracking" class="tiles" id="tiles"></section>
+      <section class="card perday" aria-labelledby="h-perday"><h2 id="h-perday">Answers per day</h2><div id="perday"></div></section>
+
+      <section class="headline" aria-labelledby="headline-title">
+        <p class="kicker">The conclusion</p>
+        <h1 id="headline-title">Loading…</h1>
+        <p id="headline-expl"></p>
+      </section>
+
+      <section class="card" aria-labelledby="h-shares"><h2 id="h-shares">Where people lean</h2><div id="shares"></div></section>
+      <section aria-labelledby="h-why"><h2 id="h-why" class="section-title">Why</h2><div class="grid3" id="why"></div></section>
+      <section class="card" aria-labelledby="h-teams"><h2 id="h-teams">Team by team</h2><div id="teams"></div></section>
+      <section class="card" aria-labelledby="h-need"><h2 id="h-need">Need</h2><div id="need"></div></section>
+      <section class="card" aria-labelledby="h-topics"><h2 id="h-topics">Most wanted topics, with people's level</h2><div id="topics"></div></section>
+      <div class="grid2">
+        <section class="card" aria-labelledby="h-barriers"><h2 id="h-barriers">What held people back in 2026</h2><div id="barriers"></div></section>
+        <section class="card" aria-labelledby="h-certs"><h2 id="h-certs">Certifications people named</h2><div id="certs"></div></section>
+      </div>
+      <section class="card" aria-labelledby="h-data">
+        <h2 id="h-data">Data</h2>
+        <div class="actions">
+          <button type="button" class="btn primary" id="export">Export to CSV</button>
+          <button type="button" class="btn danger" id="delete">Delete all test answers</button>
+        </div>
+        <p id="data-msg" class="muted" role="status"></p>
+      </section>
+    </main>
+
+    <main id="page-qr" class="page" hidden>
+      <section class="card qr">
+        <h2>QR code for the survey</h2>
+        <p class="muted">Print it or put it on a slide. People scan it and land on the survey, with no login.</p>
+        <canvas id="qr-canvas" width="1200" height="1200" role="img" aria-label="QR code for the survey link"></canvas>
+        <div class="linkrow">
+          <input id="qr-link" type="text" readonly aria-label="Survey link">
+          <button type="button" class="btn ghost" id="qr-copy">Copy link</button>
+        </div>
+        <button type="button" class="btn primary" id="qr-download">Download PNG</button>
+        <p id="qr-msg" class="muted" role="status"></p>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 id="modal-title">Delete all answers?</h2>
+      <p>This removes every answer and resets the counters. It cannot be undone. Use it once, to clear your test answers before you share the QR code.</p>
+      <label for="modal-input">Type DELETE to confirm</label>
+      <input id="modal-input" type="text" autocomplete="off">
+      <div class="actions">
+        <button type="button" class="btn ghost" id="modal-cancel">Cancel</button>
+        <button type="button" class="btn danger" id="modal-ok" disabled>Delete everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="qrcode.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
